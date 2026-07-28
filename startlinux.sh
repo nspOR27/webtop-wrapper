@@ -18,13 +18,13 @@ if [[ ! -d $DOCKER_HOME ]]; then
 fi
 
 echo "Creating container '${container_name}' ..."
-sudo docker run -d \
+sudo docker run \
   --name="$container_name" \
   -e PUID=0 \
   -e GID=0 \
   -e TZ=Etc/UTC \
-  -p 8080:3000 \
-  -p 8081:3001 \
+  -p 3000:3000 \
+  -p 3001:3001 \
   -v ${DOCKER_HOME}:/config \
   --shm-size="1gb" \
   -e SELKIES_UI_SIDEBAR_SHOW_GAMEPADS="false" \
