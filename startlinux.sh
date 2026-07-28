@@ -5,7 +5,7 @@
 ${DISTRO:="ubuntu"}
 ${DESKTOP_UI:="xfce"}
 
-container_name="webtop:${DISTRO}-${DESKTOP_UI}"
+container_name="webtop-${DISTRO}-${DESKTOP_UI}"
 
 DOCKER_HOME="$HOME/webtop"
 
@@ -27,11 +27,11 @@ sudo docker run -d \
   -p 8081:3001 \
   -v ${DOCKER_HOME}:/config \
   --shm-size="1gb" \
+  -e SELKIES_UI_SIDEBAR_SHOW_GAMEPADS="false" \
   -e SELKIES_UI_SIDEBAR_SHOW_APPS="false" \
   -e SELKIES_AUDIO_ENABLED="false" \
   -e SELKIES_MICROPHONE_ENABLED="false" \
-  -e SELKIES_MICROPHONE_ENABLED="false" \
-  -e SELKIES_ENCODER="jpeg" \
-  -e SELKIES_JPEG_QUALITY="1" \
-  -e SELKIES_USE_CSS_SCALING="true" \
-  lscr.io/linuxserver/$container_name
+  -e SELKIES_GAMEPAD_ENABLEDEDDENABLED="false" \
+  -e SELKIES_ENCODER="x264enc-striped" \
+  -e SELKIES_USE_CPU="true" \
+  lscr.io/linuxserver/webtop:${DISTRO}-${DESKTOP_UI}
