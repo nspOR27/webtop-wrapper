@@ -6,6 +6,12 @@ services:
       - PUID=1000
       - PGID=1000
       - TZ=Etc/UTC
+      - SELKIES_UI_SIDEBAR_SHOW_GAMEPADS="false"
+      - SELKIES_UI_SIDEBAR_SHOW_APPS="false"
+      - SELKIES_AUDIO_ENABLED="false"
+      - SELKIES_MICROPHONE_ENABLED="false"
+      - SELKIES_GAMEPAD_ENABLED="false"
+      - SELKIES_ENCODER="x264enc-striped"
     ports:
       - 3000:3000
       - 3001:3001
