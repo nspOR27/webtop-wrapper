@@ -35,3 +35,40 @@ docker exec -e DEBIAN_FRONTEND=noninteractive webtop sh -lc '
 '
 
 docker exec -u abc webtop /config/.local/bin/proot-apps install braveorigin
+
+ehco "Writing to startup file..."
+cat <<'EOF' > $HOME/setup-webtop.sh
+#!/usr/bin/env bash
+set -euo pipefail
+
+docker run -d \
+  --name=webtop \
+  -e PUID=1000 \
+  -e PGID=1000 \
+  -e TZ=Etc/UTC \
+  -p 3000:3000 \
+  -p 3001:3001 \
+  -v "$HOME/userdata/.config":/config/.config \
+  -v "$HOME/userdata/proot-apps":/config/proot-apps \
+  --shm-size="1gb" \
+  --restart unless-stopped \
+  lscr.io/linuxserver/webtop:debian-kde
+
+echo "Wait for container starting up..."
+until docker exec webtop test -d /config 2>/dev/null; do
+  sleep 2
+done
+
+docker exec -e DEBIAN_FRONTEND=noninteractive webtop sh -lc '
+  set -e
+  apt-get update && apt-get install -y ark unrar curl ca-certificates
+  curl -fsSL -o /tmp/mdm.deb "https://github.com/anefzaoui/misterdownloadmanager/releases/download/v0.6.1/MisterDownloadManager-0.6.1-linux-x86_64.deb"
+  apt-get install -y --no-install-recommends /tmp/mdm.deb
+  rm -f /tmp/mdm.deb && apt-get clean && rm -rf /var/lib/apt/lists/*
+'
+
+docker exec -u abc webtop proot-apps install braveorigin
+EOF
+chmod +x $HOME/setup-webtop.sh
+
+echo "Done."
