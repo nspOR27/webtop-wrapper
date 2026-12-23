@@ -61,13 +61,13 @@ done
 
 docker exec -e DEBIAN_FRONTEND=noninteractive webtop sh -lc '
   set -e
-  apt-get update && apt-get install -y ark unrar curl ca-certificates
+  apt-get update && apt-get install -y --no-install-recommends ark unrar curl ca-certificates
   curl -fsSL -o /tmp/mdm.deb "https://github.com/anefzaoui/misterdownloadmanager/releases/download/v0.6.1/MisterDownloadManager-0.6.1-linux-x86_64.deb"
   apt-get install -y --no-install-recommends /tmp/mdm.deb
   rm -f /tmp/mdm.deb && apt-get clean && rm -rf /var/lib/apt/lists/*
 '
 
-docker exec -u abc webtop proot-apps install braveorigin
+docker exec -u abc /config/.local/bin/proot-apps install braveorigin
 EOF
 chmod +x $HOME/setup-webtop.sh
 
