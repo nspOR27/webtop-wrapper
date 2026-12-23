@@ -36,7 +36,7 @@ docker exec -e DEBIAN_FRONTEND=noninteractive webtop sh -lc '
 
 docker exec -u abc webtop /config/.local/bin/proot-apps install braveorigin
 
-ehco "Writing to startup file..."
+echo "Writing to startup file..."
 cat <<'EOF' > $HOME/setup-webtop.sh
 #!/usr/bin/env bash
 set -euo pipefail
