@@ -35,4 +35,3 @@ docker exec -e DEBIAN_FRONTEND=noninteractive webtop sh -lc '
 '
 
 docker exec -u abc webtop proot-apps install braveorigin
-chmod +x setup-webtop.sh && ./setup-webtop.sh
