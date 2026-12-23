@@ -1,37 +1,38 @@
-#stty intr ""
-#stty quit ""
-#stty susp undef
+#!/usr/bin/env bash
 
-${DISTRO:="ubuntu"}
-${DESKTOP_UI:="xfce"}
+set -euo pipefail
 
-container_name="webtop-${DISTRO}-${DESKTOP_UI}"
+DOCKER_HOME="$HOME/userdata"
 
-DOCKER_HOME="$HOME/webtop"
-
-clear
-
-echo "Creating docker home directory for persistent Data"
-
+echo "Creating docker home directory for persistent data"
 if [[ ! -d $DOCKER_HOME ]]; then
   mkdir -p $DOCKER_HOME
 fi
 
-echo "Creating container '${container_name}' ..."
-sudo docker run -d \
-  --name="$container_name" \
-  -e PUID=0 \
-  -e GID=0 \
-  -e TZ=Etc/UTC \
+docker run -d \
+  --name=webtop \
+  -e PUID=1000 \
+  -e PGID=1000 \
+  -e TZ=ETC/Utc \
   -p 3000:3000 \
   -p 3001:3001 \
-  -v ${DOCKER_HOME}/.config:/config/.config \
+  -v "${DOCKER_HOME}":/config \
   --shm-size="1gb" \
-  -e SELKIES_UI_SIDEBAR_SHOW_GAMEPADS="false" \
-  -e SELKIES_UI_SIDEBAR_SHOW_APPS="false" \
-  -e SELKIES_AUDIO_ENABLED="false" \
-  -e SELKIES_MICROPHONE_ENABLED="false" \
-  -e SELKIES_GAMEPAD_ENABLED="false" \
-  -e SELKIES_ENCODER="x264enc-striped" \
-  -e SELKIES_USE_CPU="true" \
-  lscr.io/linuxserver/webtop:${DISTRO}-${DESKTOP_UI}
+  --restart unless-stopped \
+  lscr.io/linuxserver/webtop:debian-kde
+
+echo "Wait for container starting up..."
+until docker exec webtop test -d /config 2>/dev/null; do
+  sleep 2
+done
+
+docker exec -e DEBIAN_FRONTEND=noninteractive webtop sh -lc '
+  set -e
+  apt-get update && apt-get install -y --no-install-recommends ark unrar curl ca-certificates
+  curl -fsSL -o /tmp/mdm.deb "https://github.com/anefzaoui/misterdownloadmanager/releases/download/v0.6.1/MisterDownloadManager-0.6.1-linux-x86_64.deb"
+  apt-get install -y --no-install-recommends /tmp/mdm.deb
+  rm -f /tmp/mdm.deb && apt-get clean && rm -rf /var/lib/apt/lists/*
+'
+
+docker exec -u abc webtop proot-apps install braveorigin
+chmod +x setup-webtop.sh && ./setup-webtop.sh
