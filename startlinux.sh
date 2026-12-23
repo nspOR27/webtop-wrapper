@@ -2,7 +2,9 @@
 
 set -euo pipefail
 
-sudo apt-get update && sudo apt-get install -y btop
+if ! command -v btop >/dev/null 2>&1; then
+  sudo apt-get update && sudo apt-get install -y btop
+fi
 
 DOCKER_HOME="$HOME/userdata"
 
@@ -43,7 +45,9 @@ cat <<'EOF' > $HOME/setup-webtop.sh
 #!/usr/bin/env bash
 set -euo pipefail
 
-sudo apt-get update && sudo apt-get install -y btop
+if ! command -v btop >/dev/null 2>&1; then
+  sudo apt-get update && sudo apt-get install -y btop
+fi
 
 docker run -d \
   --name=webtop \
