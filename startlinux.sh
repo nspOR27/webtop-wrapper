@@ -2,6 +2,8 @@
 
 set -euo pipefail
 
+sudo apt-get update && sudo apt-get install -y btop
+
 DOCKER_HOME="$HOME/userdata"
 
 echo "Creating docker home directory for persistent data"
@@ -41,6 +43,8 @@ cat <<'EOF' > $HOME/setup-webtop.sh
 #!/usr/bin/env bash
 set -euo pipefail
 
+sudo apt-get update && sudo apt-get install -y btop
+
 docker run -d \
   --name=webtop \
   -e PUID=1000 \
@@ -68,6 +72,7 @@ docker exec -e DEBIAN_FRONTEND=noninteractive webtop sh -lc '
 '
 
 docker exec -u abc /config/.local/bin/proot-apps install braveorigin
+btop
 EOF
 chmod +x $HOME/setup-webtop.sh
 
