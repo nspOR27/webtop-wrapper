@@ -89,7 +89,7 @@ docker exec -e DEBIAN_FRONTEND=noninteractive webtop sh -lc '
 docker exec -u abc webtop sh -lc '
   echo "export PATH=$PATH:$HOME/.local/bin" > /tmp/path.tmp
   cat /tmp/path.tmp /config/.bashrc > /tmp/bashrc.tmp
-  rm /local/.bashrc
+  rm /config/.bashrc
   mv /tmp/bashrc.tmp /config/.bashrc
   rm -f /tmp/path.tmp /tmp/bashrc.tmp
 '
