@@ -86,7 +86,7 @@ docker exec -e DEBIAN_FRONTEND=noninteractive webtop sh -lc '
   rm -f /tmp/mdm.deb && apt-get clean && rm -rf /var/lib/apt/lists/*
 '
 
-docker exec -u abc /config/.local/bin/proot-apps install braveorigin
+docker exec -u abc webtop /config/.local/bin/proot-apps install braveorigin
 btop
 EOF
 chmod +x $HOME/setup-webtop.sh
