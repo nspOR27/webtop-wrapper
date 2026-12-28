@@ -13,10 +13,11 @@ fi
 
 DOCKER_HOME="$HOME/userdata"
 
-echo "Creating docker home directory for persistent data"
-if [[ ! -d $DOCKER_HOME ]]; then
-  mkdir -p $DOCKER_HOME
+if [[ -d $DOCKER_HOME ]]; then
+  rm -fr $DOCKER_HOME
 fi
+
+mkdir -p $DOCKER_HOME
 
 docker run -d \
   --name=webtop \
