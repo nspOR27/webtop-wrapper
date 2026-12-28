@@ -23,7 +23,7 @@ docker run -d \
   -e PUID=1000 \
   -e PGID=1000 \
   -e TZ=Etc/UTC \
-  -p 3000:3000 \
+  -p 8080:3000 \
   -p 3001:3001 \
   -v "$DOCKER_HOME":/config \
   --shm-size="1gb" \
@@ -64,7 +64,7 @@ docker run -d \
   -e PUID=1000 \
   -e PGID=1000 \
   -e TZ=Etc/UTC \
-  -p 3000:3000 \
+  -p 8080:3000 \
   -p 3001:3001 \
   -v "$HOME/userdata/.config":/config/.config \
   -v "$HOME/userdata/proot-apps":/config/proot-apps \
