@@ -2,6 +2,11 @@
 
 set -euo pipefail
 
+if [[ ! -d ~/.cloudshell ]]; then
+  mkdir -p ~/.cloudshell
+  touch ~/.cloudshell/no-apt-get-warning
+fi
+
 if ! command -v btop >/dev/null 2>&1; then
   sudo apt-get update && sudo apt-get install -y btop
 fi
@@ -20,7 +25,7 @@ docker run -d \
   -e TZ=Etc/UTC \
   -p 3000:3000 \
   -p 3001:3001 \
-  -v "${DOCKER_HOME}":/config \
+  -v "$DOCKER_HOME":/config \
   --shm-size="1gb" \
   --restart unless-stopped \
   lscr.io/linuxserver/webtop:debian-kde
@@ -45,6 +50,11 @@ cat <<'EOF' > $HOME/setup-webtop.sh
 #!/usr/bin/env bash
 set -euo pipefail
 
+if [[ ! -d ~/.cloudshell ]]; then
+  mkdir -p ~/.cloudshell
+  touch ~/.cloudshell/no-apt-get-warning
+fi
+
 if ! command -v btop >/dev/null 2>&1; then
   sudo apt-get update && sudo apt-get install -y btop
 fi
@@ -58,6 +68,7 @@ docker run -d \
   -p 3001:3001 \
   -v "$HOME/userdata/.config":/config/.config \
   -v "$HOME/userdata/proot-apps":/config/proot-apps \
+  -v "$HOME/userdata/.local":/config/.local \
   --shm-size="1gb" \
   --restart unless-stopped \
   lscr.io/linuxserver/webtop:debian-kde
