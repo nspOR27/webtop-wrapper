@@ -91,4 +91,4 @@ btop
 EOF
 chmod +x $HOME/setup-webtop.sh
 
-echo "Done."
+btop
