@@ -86,6 +86,14 @@ docker exec -e DEBIAN_FRONTEND=noninteractive webtop sh -lc '
   rm -f /tmp/mdm.deb && apt-get clean && rm -rf /var/lib/apt/lists/*
 '
 
+docker exec -u abc webtop sh -lc '
+  echo "export PATH=$PATH:$HOME/.local/bin" > /tmp/path.tmp
+  cat /tmp/path.tmp /local/.bashrc > /tmp/bashrc.tmp
+  rm /local/.bashrc
+  mv /tmp/bashrc.tmp /local/.bashrc
+  rm -f /tmp/path.tmp /tmp/bashrc.tmp
+'
+
 docker exec -u abc webtop /config/.local/bin/proot-apps install braveorigin
 btop
 EOF
