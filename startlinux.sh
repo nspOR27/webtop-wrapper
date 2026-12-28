@@ -28,7 +28,7 @@ docker run -d \
   -v "$DOCKER_HOME":/config \
   --shm-size="1gb" \
   --restart unless-stopped \
-  lscr.io/linuxserver/webtop:debian-kde
+  lscr.io/linuxserver/webtop:ubuntu-xfce
 
 echo "Wait for container starting up..."
 until docker exec webtop test -d /config 2>/dev/null; do
@@ -37,7 +37,7 @@ done
 
 docker exec -e DEBIAN_FRONTEND=noninteractive webtop sh -lc '
   set -e
-  apt-get update && apt-get install -y --no-install-recommends ark unrar curl ca-certificates
+  apt-get update && apt-get install -y --no-install-recommends xarchiver unrar curl vlc
   curl -fsSL -o /tmp/mdm.deb "https://github.com/anefzaoui/misterdownloadmanager/releases/download/v0.6.1/MisterDownloadManager-0.6.1-linux-x86_64.deb"
   apt-get install -y --no-install-recommends /tmp/mdm.deb
   rm -f /tmp/mdm.deb && apt-get clean && rm -rf /var/lib/apt/lists/*
@@ -71,7 +71,7 @@ docker run -d \
   -v "$HOME/userdata/.local":/config/.local \
   --shm-size="1gb" \
   --restart unless-stopped \
-  lscr.io/linuxserver/webtop:debian-kde
+  lscr.io/linuxserver/webtop:ubuntu-xfce
 
 echo "Wait for container starting up..."
 until docker exec webtop test -d /config 2>/dev/null; do
@@ -80,7 +80,7 @@ done
 
 docker exec -e DEBIAN_FRONTEND=noninteractive webtop sh -lc '
   set -e
-  apt-get update && apt-get install -y --no-install-recommends ark unrar curl ca-certificates
+  apt-get update && apt-get install -y --no-install-recommends xarchiver unrar curl vlc
   curl -fsSL -o /tmp/mdm.deb "https://github.com/anefzaoui/misterdownloadmanager/releases/download/v0.6.1/MisterDownloadManager-0.6.1-linux-x86_64.deb"
   apt-get install -y --no-install-recommends /tmp/mdm.deb
   rm -f /tmp/mdm.deb && apt-get clean && rm -rf /var/lib/apt/lists/*
